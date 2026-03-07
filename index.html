@@ -5,14 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DECRA</title>
   <style>
-    :root {
+:root {
       --maxw: 980px;
       --fg: #111;
       --muted: #555;
       --bg: #fff;
-      --border: #e6e6e6;
-      --card: #fafafa;
+      /* Very faint reddish tint for main borders */
+      --border: #f8eeee; 
+      /* Accent Red (Hex: #d03030 - to match your diagram highlights) */
+      --accent-red: #d03030; 
+      /* Subtle background tint (Hex: #fff9f9) */
+      --card-bg: #fff9f9; 
     }
+
+    /* Target only the abstract container with a specific class for clarity */
+    .abstract-container {
+      position: relative; /* Necessary for placing the left accent line */
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px; /* Increased padding slightly */
+      margin-top: 28px;
+    }
+
+    /* 1. Add the Sharp Red Left Accent */
+  .abstract-container::before {
+        content: '';
+        position: absolute;
+        /* 1. Span the full height of the container */
+        top: 0;
+        bottom: 0;
+        left: 0;
+        /* 2. Set the width of the stripe */
+        width: 5px; 
+        background-color: var(--accent-red);
+        /* 3. Match the parent's curve (12px) only on the left side */
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        /* 4. Keep the right side of the stripe sharp */
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        z-index: 1;
+      }
+
+    /* 2. Style the Abstract Title and Paragraph */
+    .abstract-container h2 {
+      margin: 0 0 12px 10px; /* Indent the title away from the stripe */
+      font-size: 16px; /* A bit smaller for a professional look */
+      font-weight: 700;
+      color: var(--accent-red); /* Title matches the accent stripe */
+      text-transform: uppercase; /* Match the example in image_1.png */
+      letter-spacing: 0.05em;
+    }
+
+    .abstract-container p {
+      margin: 0 0 0 10px; /* Indent the text away from the stripe */
+      color: #333;
+      text-align: justify;
+      line-height: 1.6; /* Increased line height for better readability */
+    }
+
+    .card {
+          border: 1px solid var(--border);
+          background: var(--card);
+          border-radius: 12px;
+          padding: 18px; /* Increased padding slightly for a cleaner look */
+          box-shadow: 0 2px 8px rgba(180, 0, 0, 0.03); /* Optional: tiny hint of depth */
+        }
+
+    /* Keep the abstract text clear */
+    .card p {
+          margin: 0;
+          color: #333;
+          text-align: justify;
+        }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
@@ -29,6 +95,35 @@
       padding-top: 40px;
       padding-bottom: 12px;
     }
+    header h1 {
+          margin: 0 0 10px;
+          /* 1. Slightly smaller font size to ensure it fits across 980px */
+          font-size: 30px; 
+          font-weight: 800;
+          
+          /* 2. Force the title to stay on one line */
+          white-space: nowrap; 
+          
+          /* 3. Gradient styling */
+          background: linear-gradient(90deg, #1a1a1a 0%, #a82020 50%, #d35400 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: #a82020; /* Fallback color for older browsers */
+          
+          /* 4. Layout fixes */
+          display: block; 
+          width: max-content; /* Shrinks the background-clip area to just the text */
+          max-width: 100%;    /* Prevents it from overflowing the screen on mobile */
+        }
+
+    /* Optional: On mobile, let it wrap so it doesn't get cut off */
+    @media (max-width: 600px) {
+      header h1 {
+        white-space: normal;
+        font-size: 24px;
+      }
+    }
     h1 { margin: 0 0 6px; font-size: 30px; }
     .meta { color: var(--muted); font-size: 14px; }
     section { margin-top: 28px; }
@@ -41,29 +136,35 @@
     }
 
     /* Figures */
-    .fig-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 800px) {
-      .fig-grid { grid-template-columns: 1fr 1fr; }
-    }
-    figure {
-      margin: 0;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
-    figure img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      display: block;
-      background: #f2f2f2;
-    }
-    figcaption { padding: 10px 12px; font-size: 14px; color: var(--muted); }
+      .fig-grid {
+        display: grid;
+        grid-template-columns: 1fr;  
+        gap: 40px; /* Increased gap slightly for better breathing room */
+        justify-items: center; /* Centers the figure tags horizontally in the grid */
+      }
+
+      figure {
+        margin: 0 auto; /* Standard centering trick */
+        overflow: hidden;
+        background: transparent;
+        max-width: 70%; /* Slightly smaller as requested (85-90% is a sweet spot) */
+        width: 100%; /* Ensures it doesn't collapse if the image is tiny */
+        border: none; /* Removes the frame/border */
+      }
+
+      figure img {
+        width: 100%;
+        height: auto; /* Keeps the original aspect ratio perfectly */
+        display: block;
+        background: transparent;
+      }
+
+      figcaption { 
+        padding: 12px 0; 
+        font-size: 14px; 
+        color: var(--muted); 
+        text-align: center; /* Centers the "Figure 1" text under the image */
+      }
 
     /* Tables with audio */
     table {
@@ -96,6 +197,57 @@
     }
     button:hover { background: #f3f3f3; }
     footer { color: var(--muted); font-size: 13px; padding-bottom: 40px; }
+
+/* 1. Center everything in the table */
+    .demo-table th, 
+    .demo-table td {
+      text-align: center;    /* Horizontal center */
+      vertical-align: middle;  /* Vertical center */
+      padding: 12px 8px;
+    }
+
+    /* 2. Remove the previous left/right alignments to ensure full centering */
+    .demo-table td:first-child,
+    .demo-table td:last-child {
+      text-align: center; 
+    }
+
+    /* 3. Maintain consistent width for the middle column */
+    .demo-table th:nth-child(2), 
+    .demo-table td[rowspan] {
+      width: 240px; 
+    }
+
+    /* 4. Audio player styling for a clean centered look */
+    audio {
+      height: 35px;
+      width: 210px; /* Uniform width for all players */
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* 5. Reuse the color-coded text classes from before */
+    .text-angry { color: #c0392b; }
+    .text-happy { color: #27ae60; }
+    .text-sad { color: #2980b9; }
+    .text-neutral { color: #7f8c8d; }
+    .arrow { color: #bbb; margin: 0 5px; font-weight: 400; }
+
+    .emo-label {
+      font-size: 15px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid #eee;
+      /* 1. Large radius (50px) ensures it stays an oval regardless of height */
+      border-radius: 50px; 
+      /* 2. Horizontal padding must be larger than vertical to keep it oval */
+      padding: 8px 24px; 
+      display: inline-block;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+      /* 3. Remove "width: 90%" if it's stretching the oval into a rectangle */
+      min-width: 160px; 
+    }
   </style>
 </head>
 
@@ -108,125 +260,176 @@
   </header>
 
   <main>
-    <section>
+    <!-- <section>
       <h2>Abstract</h2>
       <div class="card">
         <p>
-            Real-time speaker anonymization requires neutralizing or controlling emotional states with causal, low-latency synthesis to prevent leakage of sensitive paralinguistic information. However, most expressive VC systems operate offline and rely on global style conditioning, which limits real-time use and dynamic emotion control. In addition, speaker representations commonly used for VC entangle speaker identity with emotional attributes, making emotion control weaker and less reliable. We propose DECRA, a real-time streaming VC system that performs closed-loop, time varying prosody control by conditioning synthesis on continuous valence–arousal (VA) trajectories predicted online by a causal speech emotion recognition (SER) model, while disentangling speaker identity from emotion. The resulting system is streamable end-to-end, with $<$ 80 ms GPU latency. Experiments also show improved VA-space emotion steering compared to SOTA baselines and demonstrate dynamic, time-varying emotion control.
+            Real-time speaker anonymization requires neutralizing or controlling emotional states with causal, low-latency synthesis to prevent leakage of sensitive paralinguistic information. However, most expressive VC systems operate offline and rely on global style conditioning, which limits real-time use and dynamic emotion control. In addition, speaker representations commonly used for VC entangle speaker identity with emotional attributes, making emotion control weaker and less reliable. We propose DECRA, a real-time streaming VC system that performs closed-loop, time varying prosody control by conditioning synthesis on continuous valence–arousal (VA) trajectories predicted online by a causal speech emotion recognition (SER) model, while disentangling speaker identity from emotion. The resulting system is streamable end-to-end, with  <80 ms GPU latency. Experiments also show improved VA-space emotion steering compared to SOTA baselines and demonstrate dynamic, time-varying emotion control.
         </p>
       </div>
-    </section>
+    </section> -->
 
     <section>
-      <h2>Figures</h2>
+    <div class="abstract-container">
+      <h2>Abstract</h2>
+      <p>
+        Real-time speaker anonymization requires neutralizing or controlling emotional states with causal, low-latency synthesis to prevent leakage of sensitive paralinguistic information. However, most expressive VC systems operate offline and rely on global style conditioning, which limits real-time use and dynamic emotion control. In addition, speaker representations commonly used for VC entangle speaker identity with emotional attributes, making emotion control weaker and less reliable. We propose DECRA, a real-time streaming VC system that performs closed-loop, time varying prosody control by conditioning synthesis on continuous valence–arousal (VA) trajectories predicted online by a causal speech emotion recognition (SER) model, while disentangling speaker identity from emotion. The resulting system is streamable end-to-end, with  <80 ms GPU latency. Experiments also show improved VA-space emotion steering compared to SOTA baselines and demonstrate dynamic, time-varying emotion control.
+      </p>
+      </div>
+    </section>
+      </p>
+    </div>
+  </section>
+
+    <section>
+      <h2>System Architecture</h2>
       <div class="fig-grid">
+        
         <figure>
-          <!-- Replace with your file, e.g., images/fig1.png -->
-          <img src="figs/train.pdf" alt="Figure 1" onerror="this.src='https://via.placeholder.com/1200x700?text=Figure+1';">
-          <figcaption><b>Figure 1.</b> </figcaption>
+          <img src="figs/train.png" alt="Training architecture diagram">
+          <figcaption>
+            <strong>Figure 1. Training Workflow.</strong> 
+            Joint training of a causal SER and a waveform decoder conditioned on valence and arousal trajectories from an offline SER, using a Gradient Reversal Layer (GRL) to disentangle speaker identity from emotional attributes.
+          </figcaption>
         </figure>
 
         <figure>
-          <!-- Replace with your file, e.g., images/fig2.png -->
-          <img src="figs/inference.pdf" alt="Figure 2" onerror="this.src='https://via.placeholder.com/1200x700?text=Figure+2';">
-          <figcaption><b>Figure 2.</b> </figcaption>
+          <img src="figs/inference.png" alt="Inference architecture diagram">
+          <figcaption>
+            <strong>Figure 2. Inference workflow.</strong>
+            A causal SER model predicts valence-arousal trajectories from incoming speech, and the emotion controller steers the emotion to condition the decoder through a closed-loop feedback controller.
+          </figcaption>
         </figure>
-      </div>
-      <div class="small" style="margin-top:8px;">
-        Tip: put images in <code>images/</code> and update the <code>src</code>.
+        
       </div>
     </section>
+<section>
+  <div class="abstract-container">
+    <h2>Table 1: Neutralization (Emotional &rarr; Neutral)</h2>
+    <table class="demo-table">
+      <thead>
+        <tr>
+          <th class="col-audio">Source Audio</th>
+          <th class="col-trans">Transformation</th>
+          <th class="col-audio">DECRA (Target)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><audio controls src="EmoNeut/src_AN1.wav"></audio></td>
+          <td rowspan="2">
+            <div class="emo-label">
+              <span class="text-angry">Angry</span>
+              <span class="arrow">&rarr;</span>
+              <span class="text-neutral">Neutral</span>
+            </div>
+          </td>
+          <td><audio controls src="EmoNeut/AN1.wav"></audio></td>
+        </tr>
+        <tr>
+          <td><audio controls src="EmoNeut/src_AN2.wav"></audio></td>
+          <td><audio controls src="EmoNeut/AN2.wav"></audio></td>
+        </tr>
 
-    <section>
-      <h2>Table 1: Demo Set A (with audio)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 18%;">Method</th>
-            <th style="width: 36%;">Description</th>
-            <th style="width: 28%;">Audio</th>
-            <th style="width: 18%;">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Baseline</td>
-            <td>Short note about the baseline setting.</td>
-            <td class="audio-cell">
-              <audio controls preload="none" src="audio/setA_baseline.wav"></audio>
-              <div class="small">File: <code>audio/setA_baseline.wav</code></div>
-            </td>
-            <td>
-              <div class="row-actions">
-                <button onclick="playRow(this)">Play</button>
-                <button onclick="pauseRow(this)">Pause</button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>Ours</td>
-            <td>Short note about your method.</td>
-            <td class="audio-cell">
-              <audio controls preload="none" src="audio/setA_ours.wav"></audio>
-              <div class="small">File: <code>audio/setA_ours.wav</code></div>
-            </td>
-            <td>
-              <div class="row-actions">
-                <button onclick="playRow(this)">Play</button>
-                <button onclick="pauseRow(this)">Pause</button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="small" style="margin-top:8px;">
-        Tip: Use <code>.mp3</code> if you want smaller files. Most browsers support WAV/MP3.
-      </div>
-    </section>
+        <tr>
+          <td><audio controls src="EmoNeut/src_HN1.wav"></audio></td>
+          <td rowspan="2">
+            <div class="emo-label">
+              <span class="text-happy">Happy</span>
+              <span class="arrow">&rarr;</span>
+              <span class="text-neutral">Neutral</span>
+            </div>
+          </td>
+          <td><audio controls src="EmoNeut/HN1.wav"></audio></td>
+        </tr>
+        <tr>
+          <td><audio controls src="EmoNeut/src_HN2.wav"></audio></td>
+          <td><audio controls src="EmoNeut/HN2.wav"></audio></td>
+        </tr>
 
-    <section>
-      <h2>Table 2: Demo Set B (with audio)</h2>
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 18%;">Condition</th>
-            <th style="width: 36%;">Notes</th>
-            <th style="width: 28%;">Audio</th>
-            <th style="width: 18%;">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Input</td>
-            <td>The reference/input audio for this sample.</td>
-            <td class="audio-cell">
-              <audio controls preload="none" src="audio/setB_input.wav"></audio>
-              <div class="small">File: <code>audio/setB_input.wav</code></div>
-            </td>
-            <td>
-              <div class="row-actions">
-                <button onclick="playRow(this)">Play</button>
-                <button onclick="pauseRow(this)">Pause</button>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td>Output</td>
-            <td>The model output for the same sample.</td>
-            <td class="audio-cell">
-              <audio controls preload="none" src="audio/setB_output.wav"></audio>
-              <div class="small">File: <code>audio/setB_output.wav</code></div>
-            </td>
-            <td>
-              <div class="row-actions">
-                <button onclick="playRow(this)">Play</button>
-                <button onclick="pauseRow(this)">Pause</button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+        <tr>
+          <td><audio controls src="EmoNeut/src_SN1.wav"></audio></td>
+          <td rowspan="2">
+            <div class="emo-label">
+              <span class="text-sad">Sad</span>
+              <span class="arrow">&rarr;</span>
+              <span class="text-neutral">Neutral</span>
+            </div>
+          </td>
+          <td><audio controls src="EmoNeut/SN1.wav"></audio></td>
+        </tr>
+        <tr>
+          <td><audio controls src="EmoNeut/src_SN2.wav"></audio></td>
+          <td><audio controls src="EmoNeut/SN2.wav"></audio></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="abstract-container" style="margin-top: 40px;">
+    <h2>Table 2: Expression (Neutral &rarr; Emotional)</h2>
+    <table class="demo-table">
+      <thead>
+        <tr>
+          <th class="col-audio">Source (Neutral)</th>
+          <th class="col-trans">Transformation</th>
+          <th class="col-audio">DECRA (Target)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><audio controls src="EmoConv/src_NA1.wav"></audio></td>
+          <td rowspan="2">
+            <div class="emo-label">
+              <span class="text-neutral">Neutral</span>
+              <span class="arrow">&rarr;</span>
+              <span class="text-angry">Angry</span>
+            </div>
+          </td>
+          <td><audio controls src="EmoConv/NA1.wav"></audio></td>
+        </tr>
+        <tr>
+          <td><audio controls src="EmoConv/src_NA2.wav"></audio></td>
+          <td><audio controls src="EmoConv/NA2.wav"></audio></td>
+        </tr>
+
+        <tr>
+          <td><audio controls src="EmoConv/src_NH1.wav"></audio></td>
+          <td rowspan="2">
+            <div class="emo-label">
+              <span class="text-neutral">Neutral</span>
+              <span class="arrow">&rarr;</span>
+              <span class="text-happy">Happy</span>
+            </div>
+          </td>
+          <td><audio controls src="EmoConv/NH1.wav"></audio></td>
+        </tr>
+        <tr>
+          <td><audio controls src="EmoConv/src_NH2.wav"></audio></td>
+          <td><audio controls src="EmoConv/NH2.wav"></audio></td>
+        </tr>
+
+        <tr>
+          <td><audio controls src="EmoConv/src_NS1.wav"></audio></td>
+          <td rowspan="2">
+            <div class="emo-label">
+              <span class="text-neutral">Neutral</span>
+              <span class="arrow">&rarr;</span>
+              <span class="text-sad">Sad</span>
+            </div>
+          </td>
+          <td><audio controls src="EmoConv/NS1.wav"></audio></td>
+        </tr>
+        <tr>
+          <td><audio controls src="EmoConv/src_NS2.wav"></audio></td>
+          <td><audio controls src="EmoConv/NS2.wav"></audio></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
   </main>
 
   <footer>
